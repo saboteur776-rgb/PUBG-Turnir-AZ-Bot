@@ -1,0 +1,43 @@
+from aiogram import Bot, Dispatcher, types
+from aiogram.utils import executor
+
+API_TOKEN = "8252024857:AAEzZTC6XtlF0_nlQquPv-3sMgsHIFe-iT0"
+
+bot = Bot(token=API_TOKEN)
+dp = Dispatcher(bot)
+
+# start komandası
+@dp.message_handler(commands=['start'])
+async def start_cmd(message: types.Message):
+    keyboard = types.ReplyKeyboardMarkup(resize_keyboard=True)
+    buttons = ["📋 Qeydiyyat", "💳 Ödəniş məlumatı", "📜 Qaydalar", "🔑 Oyun otağı", "📞 Əlaqə"]
+    keyboard.add(*buttons)
+    await message.answer("Salam! PUBG Turnir Botuna xoş gəldiniz! Menüdan seçim edin:", reply_markup=keyboard)
+
+# Qeydiyyat
+@dp.message_handler(lambda message: message.text == "📋 Qeydiyyat")
+async def register(message: types.Message):
+    await message.answer("Qeydiyyat üçün adınızı və komanda formatını yazın. Məsələn:\n`Azər - Solo`")
+
+# Ödəniş məlumatı
+@dp.message_handler(lambda message: message.text == "💳 Ödəniş məlumatı")
+async def payment(message: types.Message):
+    await message.answer("Ödəniş metodları:\n1.USDT(TRC20): TGM31nG4653j4YYKomKzrN7VdJkUPkvege\n2💳 Kapital Bank: 4169 7388 7179 1665\n3💳 M10: 055 544 62 32\nÖdənişi etdikdən sonra qəbzi adminə göndərin.")
+
+# Qaydalar
+@dp.message_handler(lambda message: message.text == "📜 Qaydalar")
+async def rules(message: types.Message):
+    await message.answer("📜 Turnir qaydaları:\n1. Qeydiyyat haqqı: 2 AZN.\n2. Hack və qeyri-qanuni proqramlar qadağandır.\n3. Ödənişi təstiq etmək üçün qəbzi göndərməyi unutmayın.")
+
+# Oyun otağı
+@dp.message_handler(lambda message: message.text == "🔑 Oyun otağı")
+async def room_info(message: types.Message):
+    await message.answer("Oyun otağı ID və şifrəsi yalnız ödəniş edənlərə fərdi şəkildə göndəriləcəkdir.")
+
+# Əlaqə
+@dp.message_handler(lambda message: message.text == "📞 Əlaqə")
+async def contact(message: types.Message):
+    await message.answer("Admin ilə əlaqə: t.me/yah_boz")
+
+if __name__ == "__main__":
+    executor.start_polling(dp, skip_updates=True)
